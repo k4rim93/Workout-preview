@@ -466,53 +466,28 @@ window.KIKZ_PROGRAMS.push({
 });
 
 window.KIKZ_DIET = {
- "goal": "Lose 5 kg without losing muscle",
- "sub": "Built from your InBody scan and your four training days. Every meal has 3 options - pick the one that fits your day.",
- "stats": [
-  {
-   "k": "Weight",
-   "v": "87.9 kg"
-  },
-  {
-   "k": "Height",
-   "v": "179 cm"
-  },
-  {
-   "k": "Body fat",
-   "v": "21.5% (18.9 kg)"
-  },
-  {
-   "k": "Muscle",
-   "v": "39.7 kg"
-  },
-  {
-   "k": "BMR",
-   "v": "1859 kcal"
-  },
-  {
-   "k": "Visceral fat",
-   "v": "8"
-  }
- ],
+ "goal": "Lose fat without losing muscle",
+ "sub": "Built around your four training days. Every meal has 3 options - pick the one that fits your day.",
+ "stats": [],
  "targets": [
   {
-   "k": "Daily calories",
-   "v": "2200 kcal",
-   "note": "Maintenance is about 2700, so the deficit is about 500"
+   "k": "Calories",
+   "v": "Set for your own body",
+   "note": "Pick a daily target about 500 below your maintenance"
   },
   {
    "k": "Protein",
-   "v": "165 g",
+   "v": "High, every meal",
    "note": "Protects muscle while you are in a deficit"
   },
   {
    "k": "Carbs",
-   "v": "230 g",
+   "v": "Around training",
    "note": "Higher on training days, lower on rest days"
   },
   {
    "k": "Fat",
-   "v": "65 g",
+   "v": "Moderate",
    "note": "Olive oil, nuts, avocado"
   },
   {
@@ -526,7 +501,7 @@ window.KIKZ_DIET = {
    "note": "Matters more than extra cardio"
   }
  ],
- "rate": "Expect 0.4-0.5 kg a week, so 5 kg in 10-12 weeks. The first two weeks can drop faster from water and glycogen - that is not fat.",
+ "rate": "Aim for a steady 0.4-0.5 kg a week rather than a fast drop. Slower is easier to hold and keeps muscle on.",
  "meals": [
   {
    "name": "Breakfast",
@@ -800,7 +775,6 @@ window.KIKZ_DIET = {
   "If the weight stalls for two weeks, cut 150 kcal or add 1,500 steps - not both at once."
  ],
  "notes": [
-  "If you feel very hungry in the first week, add vegetables and salad and drink more water before adding food.",
   "This is a general plan, not medical advice. If you have a health condition or take medication, check with your doctor first."
  ]
 };
