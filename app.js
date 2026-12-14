@@ -352,10 +352,46 @@ function syncHomeBtn(){
 }
 homeButton.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(document.body.classList.contains('home-mode'))return;home();});
 
+const BUILD='v50';
+const BUILD_KEY='kikz-build';
+function paintBuildTag(){const el=document.getElementById('buildTag');if(el){el.textContent=BUILD;el.setAttribute('title','Build '+BUILD);}}
+paintBuildTag();
+function buildToast(msg){
+  let t=document.getElementById('buildToast');
+  if(!t){t=document.createElement('div');t.id='buildToast';t.className='build-toast';document.body.appendChild(t);}
+  t.textContent=msg;requestAnimationFrame(()=>t.classList.add('show'));
+  clearTimeout(buildToast._t);
+  buildToast._t=setTimeout(()=>{t.classList.remove('show');},3400);
+}
+function announceBuild(){
+  try{
+    const prev=localStorage.getItem(BUILD_KEY);localStorage.setItem(BUILD_KEY,BUILD);
+    if(prev&&prev!==BUILD)buildToast('اتحدثت للنسخة '+BUILD);
+    else if(!prev)buildToast('النسخة '+BUILD);
+  }catch(e){}
+}
 async function updateAndReload(){
-  const button=document.getElementById('reloadBtn');if(button){button.disabled=true;button.setAttribute('aria-busy','true');}
-  try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update();if(reg.waiting){reg.waiting.postMessage({type:'SKIP_WAITING'});return;}}}}catch(e){}
-  window.location.reload();
+  const button=document.getElementById('reloadBtn');
+  if(button){button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='…';}
+  buildToast('بيدور على أحدث نسخة…');
+  let cleared=false;
+  try{
+    if('serviceWorker' in navigator){
+      const regs=await navigator.serviceWorker.getRegistrations();
+      for(const reg of regs){try{await reg.update();}catch(e){} try{await reg.unregister();cleared=true;}catch(e){}}
+    }
+  }catch(e){}
+  try{
+    if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));if(keys.length)cleared=true;}
+  }catch(e){}
+  try{
+    const bust=['./index.html','./app.js?v=50','./styles.css?v=50','./data.js?v=50','./manifest.webmanifest?v=50'];
+    await Promise.all(bust.map(u=>fetch(u,{cache:'reload'}).catch(()=>null)));
+  }catch(e){}
+  const url=new URL(location.href);
+  url.searchParams.set('build',BUILD.replace('v',''));
+  url.searchParams.set('t',Date.now().toString(36));
+  location.replace(url.toString());
 }
 document.getElementById('reloadBtn').onclick=updateAndReload;
 function resetProgress(){
@@ -377,7 +413,18 @@ renderCardio=function(){__origRenderCardio();syncHomeBtn()};
 const __origRenderCardioProgram=renderCardioProgram;
 renderCardioProgram=function(id){__origRenderCardioProgram(id);syncHomeBtn()};
 home();
+announceBuild();
 if('serviceWorker'in navigator){
-  navigator.serviceWorker.register('sw.js').then(reg=>reg.update()).catch(()=>{});
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{window.location.reload();},{once:true});
+  const checkSW=()=>navigator.serviceWorker.register('sw.js').then(reg=>reg.update().catch(()=>{})).catch(()=>{});
+  checkSW();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkSW();});
+  window.addEventListener('online',checkSW);
+  let swReloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(swReloading)return;
+    try{if(sessionStorage.getItem('kikz-sw-reload')==='1'){sessionStorage.removeItem('kikz-sw-reload');return;}}catch(e){}
+    swReloading=true;
+    try{sessionStorage.setItem('kikz-sw-reload','1');}catch(e){}
+    location.reload();
+  });
 }
