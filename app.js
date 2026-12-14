@@ -94,8 +94,9 @@ function renderWorkoutHome(){
         <div class="program-list-copy"><div class="program-list-label">${p.label}</div><strong>${p.name}</strong><small>${p.days.length} TRAINING DAYS • ${p.status.toUpperCase()}</small></div>
         <span class="program-list-arrow">›</span>
       </button>`).join('')}</div>
-    <div class="library-note">New programs can be added here later without changing this layout.</div>
+    <button class="reset-link" id="resetProgressLink">Reset all progress</button>
   </section>`;
+  document.getElementById('resetProgressLink').onclick=resetProgress;
   document.getElementById('openCurrentProgram').onclick=()=>renderProgram(current.id);
   document.getElementById('nextSessionBtn').onclick=()=>{const n=nextSession(current);state.day=n.id;save();renderDay(n.id)};
   document.querySelectorAll('[data-program]').forEach(b=>b.onclick=()=>renderProgram(b.dataset.program));
@@ -116,12 +117,18 @@ function renderProgram(programId){
   mount.querySelector('[data-open]')?.addEventListener('click',()=>{state.day=Number(mount.querySelector('[data-open]').dataset.open);save();haptic(12);renderDay(state.day)});
   bindInteractionFeedback();
 }function warmupItem(item,d,i){const[name,meta]=item,key=`${d.id}-w-${i}`;return`<div class="item ${isDone(key)?'done':''}" data-toggle="${key}"><button class="check" aria-label="Mark complete" style="${isDone(key)?`background:${color(d)}`:''}">${isDone(key)?'✓':''}</button><div class="item-main"><div class="item-name">${name}</div><div class="item-meta"><span>${meta}</span></div></div></div>`}
-function workoutItem(item,d,i){const[name,sets,rir,rest,url]=item,key=`${d.id}-x-${i}`;return`<div class="item ${isDone(key)?'done':''}" data-toggle="${key}"><button class="check" aria-label="Mark complete" style="${isDone(key)?`background:${color(d)}`:''}">${isDone(key)?'✓':''}</button><div class="item-main"><div class="item-name">${name}</div><div class="item-meta">${sets?`<span>${sets}</span>`:''}${rir?`<span>${rir}</span>`:''}${rest?`<span>Rest ${rest}</span>`:''}</div></div><a class="play" style="background:${color(d)}" href="${url}" target="_blank" rel="noopener" aria-label="Open video">▶</a></div>`}
+function workoutItem(item,d,i){const[name,sets,rir,rest,url]=item,key=`${d.id}-x-${i}`;const secs=restSeconds(rest);return`<div class="item ${isDone(key)?'done':''}" data-toggle="${key}"><button class="check" aria-label="Mark complete" style="${isDone(key)?`background:${color(d)}`:''}">${isDone(key)?'✓':''}</button><div class="item-main"><div class="item-name">${name}</div><div class="item-meta">${sets?`<span>${sets}</span>`:''}${rir?`<span>${rir}</span>`:''}${rest?(secs?`<button class="rest-chip" data-rest="${secs}" aria-label="Start ${rest} rest timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.4 1.6M9 3h6"/></svg>${rest}</button>`:`<span>Rest ${rest}</span>`):''}</div></div><a class="play" style="background:${color(d)}" href="${url}" target="_blank" rel="noopener" aria-label="Open video">▶</a></div>`}
 function mobilityItem(item,d,i){const[name,meta,url]=item,key=`${d.id}-m-${i}`;return`<div class="item ${isDone(key)?'done':''}" data-toggle="${key}"><button class="check" aria-label="Mark complete" style="${isDone(key)?`background:${color(d)}`:''}">${isDone(key)?'✓':''}</button><div class="item-main"><div class="item-name">${name}</div><div class="item-meta"><span>${meta}</span></div></div><a class="play" style="background:${color(d)}" href="${url}" target="_blank" rel="noopener" aria-label="Open video">▶</a></div>`}
-function bindToggles(){document.querySelectorAll('[data-toggle]').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('a')||e.target.closest('button')){if(e.target.closest('button')){toggle(el.dataset.toggle)}return}toggle(el.dataset.toggle)}))}
+function bindToggles(){document.querySelectorAll('[data-toggle]').forEach(el=>el.addEventListener('click',e=>{const chip=e.target.closest('.rest-chip');if(chip){startRest(Number(chip.dataset.rest));return}if(e.target.closest('a')||e.target.closest('button')){if(e.target.closest('button')){toggle(el.dataset.toggle)}return}toggle(el.dataset.toggle)}))}
 function posterLinks(dayId){
   const raw={"1":[["https://www.youtube.com/watch?v=8iPEnn-ltC8",441,642,43,29],["https://www.youtube.com/watch?v=bsx8PIGIuaI",930,642,42,30],["https://www.youtube.com/watch?v=_RlRDWO2jfg",441,877,43,29],["https://www.youtube.com/watch?v=aoHXhJ2x2BQ",930,877,42,29],["https://www.youtube.com/watch?v=SgyUoY0IZ7A&t=477s",441,1095,43,29],["https://www.youtube.com/watch?v=qfc70k40318",930,1095,42,29],["https://www.youtube.com/results?search_query=zone+2+cycling+beginner+technique",933,1198,42,29]],"2":[["https://www.youtube.com/watch?v=4cxt_Tldugw",42,484,29,28],["https://www.youtube.com/watch?v=SE-2Y-3a1pY",375,484,30,28],["https://www.youtube.com/watch?v=bwhl_9jN_3o",690,484,31,28],["https://www.youtube.com/watch?v=ELOCsoDSmrg&t=1s",43,703,32,29],["https://www.youtube.com/watch?v=YyvSfVjQeL0",375,703,31,26],["https://www.youtube.com/watch?v=-qsRtp_PbVM",690,703,31,26],["https://www.youtube.com/results?search_query=lateral+shuffle+change+of+direction+technique",43,983,32,29],["https://www.youtube.com/results?search_query=lateral+bound+stick+landing+technique",375,983,30,29],["https://www.youtube.com/results?search_query=crossover+step+agility+technique",690,983,31,29],["https://www.youtube.com/watch?v=vIDzsqJiAIo",46,1153,31,26],["https://www.youtube.com/results?search_query=adductor+stretch+technique",377,1153,31,26],["https://www.youtube.com/watch?v=yZCfQ6YbAvA",690,1153,31,26]],"3":[["https://www.youtube.com/watch?v=fGm-ef-4PVk&t=215s",37,696,39,28],["https://www.youtube.com/watch?v=oSEYo6f3eWU",372,696,39,28],["https://www.youtube.com/watch?v=Hdc7Mw6BIEE",692,696,41,28],["https://www.youtube.com/watch?v=KJwiu8ttuZ0",37,945,40,28],["https://www.youtube.com/watch?v=SL-2xNfEBog",372,945,39,28],["https://www.youtube.com/watch?v=3FAvFJ0Vtag",692,945,41,29],["https://www.youtube.com/watch?v=OpRMRhr0Ycc&t=193s",37,1179,43,28],["https://www.youtube.com/results?search_query=bike+intervals+20+seconds+hard+70+seconds+easy",527,1177,43,30],["https://www.youtube.com/results?search_query=shoulder+stretch+technique",37,1466,43,32],["https://www.youtube.com/results?search_query=open+book+thoracic+rotation+mobility",386,1466,43,32],["https://www.youtube.com/results?search_query=kneeling+lat+stretch+technique",700,1466,42,30]],"4":[["https://www.youtube.com/results?search_query=box+jump+technique",457,619,40,39],["https://www.youtube.com/results?search_query=lateral+bound+stick+landing+technique",938,619,40,39],["https://www.youtube.com/watch?v=v-mQm_droHg",236,912,37,36],["https://www.youtube.com/watch?v=xDmFkJxPzeM",469,912,36,36],["https://www.youtube.com/watch?v=9RNKFnd8Hbk",699,912,36,36],["https://www.youtube.com/watch?v=UFI-CG4NMU8",943,912,36,36],["https://www.youtube.com/watch?v=1Tq3QdYUuHs&t=2s",950,1164,36,37],["https://www.youtube.com/watch?v=FEewFamWj4E",257,1168,36,37],["https://www.youtube.com/watch?v=PK3Xz3VemYw",526,1169,37,36],["https://www.youtube.com/watch?v=vIDzsqJiAIo",306,1441,37,37],["https://www.youtube.com/results?search_query=adductor+stretch+technique",625,1441,37,37],["https://www.youtube.com/watch?v=yZCfQ6YbAvA",951,1441,38,37]]};
-  return (raw[String(dayId)]||[]).map(([url,x,y,w,h])=>`<a class="poster-link" href="${url}" target="_blank" rel="noopener" aria-label="Open exercise video" style="left:${x/10.24}%;top:${y/15.36}%;width:${w/10.24}%;height:${h/15.36}%;"></a>`).join('');
+  const MIN=116;
+  return (raw[String(dayId)]||[]).map(([url,x,y,w,h])=>{
+    const cx=x+w/2,cy=y+h/2;
+    const nw=Math.max(w,MIN),nh=Math.max(h,MIN);
+    const nx=Math.min(Math.max(0,cx-nw/2),1024-nw),ny=Math.min(Math.max(0,cy-nh/2),1536-nh);
+    return `<a class="poster-link" href="${url}" target="_blank" rel="noopener" aria-label="Open exercise video" style="left:${nx/10.24}%;top:${ny/15.36}%;width:${nw/10.24}%;height:${nh/15.36}%;"></a>`;
+  }).join('');
 }
 function renderDay(id){
   currentView='day';
@@ -179,7 +186,79 @@ function renderCardioProgram(programId){
   document.getElementById('backCardioPrograms').onclick=renderCardio;
   document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>{state.mode=x.dataset.mode;save();renderCardioProgram(p.id)});
   document.querySelectorAll('[data-cardio]').forEach(x=>x.onclick=()=>{const k=scopedKey(p.id,'c-'+x.dataset.cardio);state.done[k]=!state.done[k];save();haptic(12);renderCardioProgram(p.id)}); bindInteractionFeedback();
-}function setupEdgeSwipe(){
+}
+/* REST TIMER ------------------------------------------------------------- */
+function restSeconds(text){
+  if(!text)return 0;
+  const m=String(text).toLowerCase().match(/(\d+)(?:\s*[–-]\s*\d+)?\s*(min|sec)/);
+  if(!m)return 0;
+  return m[2]==='min'?Number(m[1])*60:Number(m[1]);
+}
+let restCtx=null,restTick=null,restHide=null;
+function restAudio(){
+  try{
+    if(!restCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;restCtx=new AC()}
+    if(restCtx.state==='suspended')restCtx.resume();
+    return restCtx;
+  }catch(e){return null}
+}
+function restBeep(count){
+  const ctx=restAudio();if(!ctx)return;
+  try{
+    for(let i=0;i<count;i++){
+      const t=ctx.currentTime+i*0.34;
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type='sine';osc.frequency.value=i%2?880:1046;
+      gain.gain.setValueAtTime(0.0001,t);
+      gain.gain.exponentialRampToValueAtTime(0.28,t+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,t+0.26);
+      osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+0.3);
+    }
+  }catch(e){}
+}
+function fmtRest(s){const m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+String(r).padStart(2,'0')}
+function restBarEl(){
+  let bar=document.getElementById('restBar');
+  if(bar)return bar;
+  bar=document.createElement('div');
+  bar.id='restBar';bar.className='rest-bar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');
+  bar.innerHTML='<div class="rest-bar-copy"><span class="rest-bar-kicker">REST</span><strong class="rest-bar-time">0:00</strong></div><div class="rest-bar-track"><span></span></div><button class="rest-bar-stop" type="button">STOP</button>';
+  document.body.appendChild(bar);
+  bar.querySelector('.rest-bar-stop').addEventListener('click',stopRest);
+  bar.addEventListener('click',e=>{if(e.target.closest('.rest-bar-stop'))return;stopRest()});
+  return bar;
+}
+function stopRest(){
+  clearInterval(restTick);clearTimeout(restHide);restTick=null;
+  const bar=document.getElementById('restBar');
+  if(bar){bar.classList.remove('show','done');bar.classList.remove('show');}
+}
+function startRest(seconds){
+  if(!seconds)return;
+  const bar=restBarEl();
+  clearInterval(restTick);clearTimeout(restHide);
+  bar.classList.remove('done');
+  bar.classList.add('show');
+  let left=Math.round(seconds),total=Math.round(seconds);
+  const timeEl=bar.querySelector('.rest-bar-time'),track=bar.querySelector('.rest-bar-track span');
+  const paint=()=>{timeEl.textContent=fmtRest(Math.max(0,left));track.style.width=(100*Math.max(0,left)/total)+'%'};
+  paint();haptic(10);
+  if(restCtx===null){const ctx=restAudio();if(ctx&&ctx.state==='suspended')ctx.resume();}
+  clearInterval(restTick);
+  restTick=setInterval(()=>{
+    left-=1;paint();
+    if(left<=0){
+      clearInterval(restTick);restTick=null;
+      bar.classList.add('done');
+      bar.querySelector('.rest-bar-kicker').textContent='REST DONE';
+      timeEl.textContent='0:00';track.style.width='0%';
+      haptic([20,60,20,60,20]);restBeep(3);
+      restHide=setTimeout(()=>{bar.classList.remove('show','done');bar.querySelector('.rest-bar-kicker').textContent='REST';},6000);
+    }
+  },1000);
+}
+
+function setupEdgeSwipe(){
   let startX=0,startY=0,tracking=false,claimed=false;
   const reset=()=>{
     screen.style.transition='transform 220ms cubic-bezier(.22,.8,.25,1)';
@@ -232,7 +311,16 @@ function setNav(active){
 }
 const homeButton=document.getElementById('homeBtn');
 homeButton.type='button';
-homeButton.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();home();});
+const homeBtnStyle=(()=>{const v=new URLSearchParams(location.search).get('home');return ['1','2','3'].includes(v)?v:'1'})();
+homeButton.classList.add('home-btn--'+homeBtnStyle);
+if(homeBtnStyle==='3'){homeButton.insertAdjacentHTML('beforeend','<span class="home-btn-label">HOME</span>')}
+function syncHomeBtn(){
+  const atHome=document.body.classList.contains('home-mode');
+  homeButton.classList.toggle('is-home',atHome);
+  homeButton.setAttribute('aria-label',atHome?'You are on the home screen':'Go to home screen');
+  homeButton.disabled=atHome;
+}
+homeButton.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(document.body.classList.contains('home-mode'))return;home();});
 
 async function updateAndReload(){
   const button=document.getElementById('reloadBtn');if(button){button.disabled=true;button.setAttribute('aria-busy','true');}
@@ -246,6 +334,18 @@ function resetProgress(){
   }
 }
 setupEdgeSwipe();
+const __origHome=home;
+home=function(v){__origHome(v);syncHomeBtn()};
+const __origRenderWorkoutHome=renderWorkoutHome;
+renderWorkoutHome=function(){__origRenderWorkoutHome();syncHomeBtn()};
+const __origRenderProgram=renderProgram;
+renderProgram=function(id){__origRenderProgram(id);syncHomeBtn()};
+const __origRenderDay=renderDay;
+renderDay=function(id){__origRenderDay(id);syncHomeBtn()};
+const __origRenderCardio=renderCardio;
+renderCardio=function(){__origRenderCardio();syncHomeBtn()};
+const __origRenderCardioProgram=renderCardioProgram;
+renderCardioProgram=function(id){__origRenderCardioProgram(id);syncHomeBtn()};
 home();
 if('serviceWorker'in navigator){
   navigator.serviceWorker.register('sw.js').then(reg=>reg.update()).catch(()=>{});
