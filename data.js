@@ -461,299 +461,299 @@ window.KIKZ_PROGRAMS.push({
   name:"PADEL PERFORMANCE",
   label:"MONTH 02",
   status:"new",
-  description:"الشهر التاني — ٤ أيام تمرين جديد بنفس هيكل الشهر الأول.",
+  description:"Month 02 - four new training days in the same structure as Month 01.",
   days:window.KIKZ_PROGRAM_02_DAYS
 });
 
 window.KIKZ_DIET = {
- "goal": "نزول ٥ كيلو من غير ما تخسر عضل",
- "sub": "النظام مبني على تحليل الإنبودي بتاعك وعلى أيام التمرين الأربعة. كل وجبة فيها ٣ اختيارات، تختار منها اللي يناسبك.",
+ "goal": "Lose 5 kg without losing muscle",
+ "sub": "Built from your InBody scan and your four training days. Every meal has 3 options - pick the one that fits your day.",
  "stats": [
   {
-   "k": "الوزن",
-   "v": "87.9 كجم"
+   "k": "Weight",
+   "v": "87.9 kg"
   },
   {
-   "k": "الطول",
-   "v": "179 سم"
+   "k": "Height",
+   "v": "179 cm"
   },
   {
-   "k": "الدهون",
-   "v": "21.5٪ (18.9 كجم)"
+   "k": "Body fat",
+   "v": "21.5% (18.9 kg)"
   },
   {
-   "k": "العضل",
-   "v": "39.7 كجم"
+   "k": "Muscle",
+   "v": "39.7 kg"
   },
   {
    "k": "BMR",
-   "v": "1859 كالوري"
+   "v": "1859 kcal"
   },
   {
-   "k": "الدهون الحشوية",
+   "k": "Visceral fat",
    "v": "8"
   }
  ],
  "targets": [
   {
-   "k": "السعرات اليومية",
-   "v": "2200 كالوري",
-   "note": "احتياجك اليومي حوالي 2700، والعجز حوالي 500"
+   "k": "Daily calories",
+   "v": "2200 kcal",
+   "note": "Maintenance is about 2700, so the deficit is about 500"
   },
   {
-   "k": "البروتين",
-   "v": "165 جم",
-   "note": "يحافظ على العضل وانت في عجز"
+   "k": "Protein",
+   "v": "165 g",
+   "note": "Protects muscle while you are in a deficit"
   },
   {
-   "k": "الكارب",
-   "v": "230 جم",
-   "note": "أعلى في أيام التمرين، أقل في أيام الراحة"
+   "k": "Carbs",
+   "v": "230 g",
+   "note": "Higher on training days, lower on rest days"
   },
   {
-   "k": "الدهون",
-   "v": "65 جم",
-   "note": "زيت زيتون، مكسرات، أفوكادو"
+   "k": "Fat",
+   "v": "65 g",
+   "note": "Olive oil, nuts, avocado"
   },
   {
-   "k": "المية",
-   "v": "3 لتر",
-   "note": "كوبين قبل التمرين"
+   "k": "Water",
+   "v": "3 L",
+   "note": "Two glasses before training"
   },
   {
-   "k": "الخطوات",
-   "v": "8–10 آلاف",
-   "note": "أهم من الكارديو الزيادة"
+   "k": "Steps",
+   "v": "8-10k",
+   "note": "Matters more than extra cardio"
   }
  ],
- "rate": "المتوقع 0.4–0.5 كجم في الأسبوع، يعني الـ5 كيلو في 10–12 أسبوع. أول أسبوعين ممكن تنزل أسرع من المية والجليكوجين، وده مش دهون.",
+ "rate": "Expect 0.4-0.5 kg a week, so 5 kg in 10-12 weeks. The first two weeks can drop faster from water and glycogen - that is not fat.",
  "meals": [
   {
-   "name": "الفطار",
-   "time": "8–10 ص",
+   "name": "Breakfast",
+   "time": "8-10 AM",
    "options": [
     {
-     "t": "بيض وجبنة قريش",
+     "t": "Eggs and cottage cheese",
      "kcal": 520,
      "items": [
-      "3 بيضات مسلوقة",
-      "رغيف عيش بلدي",
-      "100 جم جبنة قريش بالطماطم والخيار",
-      "شاي أو قهوة بدون سكر"
+      "3 boiled eggs",
+      "1 baladi flatbread",
+      "100 g cottage cheese with tomato and cucumber",
+      "Tea or coffee, no sugar"
      ]
     },
     {
-     "t": "فول مدمس",
+     "t": "Foul medames (fava beans)",
      "kcal": 520,
      "items": [
-      "طبق فول 200 جم",
-      "ملعقة زيت زيتون + كمون وليمون",
-      "رغيف عيش بلدي",
-      "سلطة خضرا"
+      "200 g bowl of foul",
+      "1 tbsp olive oil + cumin and lemon",
+      "1 baladi flatbread",
+      "Green salad"
      ],
      "recipe": {
       "ing": [
-       "علبة فول + ربع كوب مية + كمون + ليمون",
-       "على النار 5 دقايق مع التقليب",
-       "الزيت زيتون يتزود بعد ما تشيله من النار"
+       "1 can foul + 1/4 cup water + cumin + lemon",
+       "Simmer 5 minutes, stirring",
+       "Add the olive oil off the heat"
       ],
       "steps": [
-       "سخّن الفول مع المية والكمون 5 دقايق",
-       "دوس عليه بالشوكة وحط الليمون والزيت زيتون",
-       "كل معاه رغيف بلدي وسلطة"
+       "Heat the foul with the water and cumin for 5 minutes",
+       "Mash with a fork, add lemon and olive oil",
+       "Eat with a baladi flatbread and salad"
       ]
      }
     },
     {
-     "t": "شكشوكة في الفرن",
+     "t": "Oven shakshuka",
      "kcal": 520,
      "items": [
-      "3 بيضات",
-      "طماطم وفلفل وبصل بملعقة زيت زيتون",
-      "رغيف عيش بلدي"
+      "3 eggs",
+      "Tomato, pepper and onion with 1 tbsp olive oil",
+      "1 baladi flatbread"
      ],
      "recipe": {
       "ing": [
-       "2 طماطم + فلفل أخضر + بصلة صغيرة",
-       "ملعقة زيت زيتون + ملح وكمون وشطة",
-       "3 بيضات"
+       "2 tomatoes + 1 green pepper + 1 small onion",
+       "1 tbsp olive oil + salt, cumin, chili",
+       "3 eggs"
       ],
       "steps": [
-       "قطّع الطماطم والفلفل والبصل وحطهم في طاجن بزيت زيتون",
-       "دخلهم الفرن 10 دقايق على 200",
-       "اكسر البيض فوق الخليط ورجعهم 8–10 دقايق لحد ما يتماسك"
+       "Chop the tomato, pepper and onion into a clay dish with olive oil",
+       "Bake 10 minutes at 200C",
+       "Crack the eggs on top and bake 8-10 minutes until set"
       ]
      }
     }
    ]
   },
   {
-   "name": "سناك الصبح",
-   "time": "12–1 م",
+   "name": "Morning snack",
+   "time": "12-1 PM",
    "options": [
     {
-     "t": "زبادي وفاكهة",
+     "t": "Yoghurt and fruit",
      "kcal": 250,
      "items": [
-      "زبادي 170 جم",
-      "تفاحة أو برتقالة",
-      "15–20 جم لوز أو بندق"
+      "170 g yoghurt",
+      "1 apple or orange",
+      "15-20 g almonds or hazelnuts"
      ]
     },
     {
-     "t": "قريش بالخيار",
+     "t": "Cottage cheese and cucumber",
      "kcal": 250,
      "items": [
-      "120 جم جبنة قريش",
-      "خيار وطماطم",
-      "توست سن واحد"
+      "120 g cottage cheese",
+      "Cucumber and tomato",
+      "1 slice of toast"
      ]
     },
     {
-     "t": "لبن رايب وفاكهة",
+     "t": "Buttermilk and fruit",
      "kcal": 250,
      "items": [
-      "كوب لبن رايب (250 مل)",
-      "موزة صغيرة",
-      "10 جم مكسرات"
+      "1 glass buttermilk (250 ml)",
+      "1 small banana",
+      "10 g nuts"
      ],
      "recipe": {
       "ing": [
-       "كوب لبن + نص كوب زبادي",
-       "ليمون وملح وشوية نعناع",
-       "يتقلب ويبرد ساعة"
+       "1 cup milk + 1/2 cup yoghurt",
+       "Lemon, salt and a little mint",
+       "Stir and chill for an hour"
       ],
       "steps": [
-       "اخلط اللبن والزبادي والليمون والملح",
-       "حطه في التلاجة ساعة قبل ما تشربه",
-       "كل معاه الموزة والمكسرات"
+       "Mix the milk, yoghurt, lemon and salt",
+       "Chill for an hour before drinking",
+       "Have it with the banana and the nuts"
       ]
      }
     }
    ]
   },
   {
-   "name": "الغدا",
-   "time": "2–4 م",
+   "name": "Lunch",
+   "time": "2-4 PM",
    "options": [
     {
-     "t": "فراخ مشوية ورز",
+     "t": "Grilled chicken and rice",
      "kcal": 700,
      "items": [
-      "180–200 جم صدور فراخ مشوية",
-      "كوب رز مطبوخ (150 جم)",
-      "سلطة كبيرة بملعقة زيت زيتون",
-      "خضار مطبوخ (ملوخية بملعقة سمن بلدي)"
+      "180-200 g grilled chicken breast",
+      "1 cup cooked rice (150 g)",
+      "Large salad with 1 tbsp olive oil",
+      "Cooked greens (molokhia with 1 tbsp ghee)"
      ]
     },
     {
-     "t": "سمك مشوي وبطاطس",
+     "t": "Grilled fish and potatoes",
      "kcal": 700,
      "items": [
-      "200 جم سمك بلطي أو بوري مشوي",
-      "200 جم بطاطس مسلوقة",
-      "سلطة أو خضار سوتيه",
-      "ليمون وكمون وشبت"
+      "200 g grilled tilapia or grey mullet",
+      "200 g boiled potatoes",
+      "Salad or sauteed vegetables",
+      "Lemon, cumin and dill"
      ]
     },
     {
-     "t": "صينية بطاطس بالفراخ",
+     "t": "Chicken and potato tray",
      "kcal": 700,
      "items": [
-      "180 جم فراخ مخلية",
-      "2 بطاطس متوسطة",
-      "بصلة وفلفل وطماطم",
-      "ملعقة زيت زيتون"
+      "180 g boneless chicken",
+      "2 medium potatoes",
+      "Onion, pepper and tomato",
+      "1 tbsp olive oil"
      ],
      "recipe": {
       "ing": [
-       "نص كيلو فراخ مخلية + 3 بطاطس",
-       "بصلة وفلفل وطماطم + ملعقة زيت زيتون",
-       "بهارات: ملح، فلفل، كمون، بابريكا"
+       "1/2 kg boneless chicken + 3 potatoes",
+       "Onion, pepper and tomato + 1 tbsp olive oil",
+       "Spices: salt, pepper, cumin, paprika"
       ],
       "steps": [
-       "قطّع البطاطس حلقات والفراخ مكعبات",
-       "رصهم في صينية مع البصل والفلفل والطماطم",
-       "زيت زيتون وبهارات ونص كوب مية",
-       "فرن 200 لمدة 35–40 دقيقة مغطاة، وبعدين 10 دقايق مكشوفة"
+       "Slice the potatoes into rounds and cube the chicken",
+       "Layer everything in a tray with the onion, pepper and tomato",
+       "Add the olive oil, spices and 1/2 cup water",
+       "Bake at 200C for 35-40 minutes covered, then 10 minutes uncovered"
       ]
      }
     }
    ]
   },
   {
-   "name": "قبل التمرين",
-   "time": "5–6 م",
+   "name": "Pre-workout",
+   "time": "5-6 PM",
    "options": [
     {
-     "t": "توست وقريش",
+     "t": "Toast and cottage cheese",
      "kcal": 200,
      "items": [
-      "توست سن واحد",
-      "50 جم جبنة قريش",
-      "خيار"
+      "1 slice of toast",
+      "50 g cottage cheese",
+      "Cucumber"
      ]
     },
     {
-     "t": "موزة ومكسرات",
+     "t": "Banana and nuts",
      "kcal": 200,
      "items": [
-      "موزة متوسطة",
-      "15 جم لوز أو بندق"
+      "1 medium banana",
+      "15 g almonds or hazelnuts"
      ]
     },
     {
-     "t": "بطاطا مسلوقة",
+     "t": "Boiled sweet potato",
      "kcal": 200,
      "items": [
-      "200 جم بطاطا حلوة مسلوقة",
-      "قرفة (اختياري)"
+      "200 g boiled sweet potato",
+      "Cinnamon (optional)"
      ]
     }
    ]
   },
   {
-   "name": "العشا",
-   "time": "9–10 م",
+   "name": "Dinner",
+   "time": "9-10 PM",
    "options": [
     {
-     "t": "تونة وسلطة",
+     "t": "Tuna and salad",
      "kcal": 530,
      "items": [
-      "200 جم تونة في ميتها (مصفاة)",
-      "طبق سلطة كبير",
-      "2 توست سن",
-      "ليمون وخل"
+      "200 g tuna in water, drained",
+      "Large bowl of salad",
+      "2 slices of toast",
+      "Lemon and vinegar"
      ]
     },
     {
-     "t": "أومليت وخضار",
+     "t": "Omelette and vegetables",
      "kcal": 530,
      "items": [
-      "3 بيضات أومليت بملعقة زيت زيتون",
-      "كوسة أو بامية مطبوخة",
-      "رغيف عيش بلدي صغير"
+      "3-egg omelette with 1 tbsp olive oil",
+      "Cooked courgette or okra",
+      "1 small baladi flatbread"
      ]
     },
     {
-     "t": "ملوخية بالفراخ",
+     "t": "Molokhia with chicken",
      "kcal": 530,
      "items": [
-      "طبق ملوخية بملعقة سمن بلدي",
-      "120 جم فراخ مسلوقة",
-      "رغيف بلدي صغير",
-      "سلطة"
+      "1 bowl molokhia with 1 tbsp ghee",
+      "120 g boiled chicken",
+      "1 small baladi flatbread",
+      "Salad"
      ],
      "recipe": {
       "ing": [
-       "ملوخية مفرومة + 3 فصوص توم",
-       "ملعقة سمن بلدي + كوبين مية",
-       "فراخ مسلوقة مقطعة"
+       "Chopped molokhia + 3 garlic cloves",
+       "1 tbsp ghee + 2 cups water",
+       "Cooked chicken, shredded"
       ],
       "steps": [
-       "سخّن المية وحط الملوخية والتوم",
-       "سيبها 10 دقايق على نار هادية من غير ما تغلي",
-       "حط السمن والفراخ في الآخر وكلها مع رغيف صغير"
+       "Heat the water and add the molokhia and garlic",
+       "Simmer 10 minutes on low heat, do not let it boil",
+       "Stir in the ghee and chicken at the end, eat with a small flatbread"
       ]
      }
     }
@@ -762,45 +762,45 @@ window.KIKZ_DIET = {
  ],
  "swaps": [
   {
-   "from": "رز أبيض",
-   "to": "رز بني أو برغل أو كينوا (نفس الكمية المطبوخة)"
+   "from": "White rice",
+   "to": "Brown rice, bulgur or quinoa (same cooked amount)"
   },
   {
-   "from": "عيش فينو",
-   "to": "عيش بلدي أو سن"
+   "from": "Fino bread",
+   "to": "Baladi flatbread or toast"
   },
   {
-   "from": "فراخ مقلية / شاورما",
-   "to": "فراخ مشوية أو شيش طاووق من غير صوص"
+   "from": "Fried chicken / shawarma",
+   "to": "Grilled chicken or shish tawook, no sauce"
   },
   {
-   "from": "كشري",
-   "to": "كشري من غير مكرونة، نص كمية الرز، وعدس أكتر"
+   "from": "Koshari",
+   "to": "Koshari without pasta, half the rice, more lentils"
   },
   {
-   "from": "طعمية مقلية",
-   "to": "طعمية في الفرن أو فول بالزيت الحار"
+   "from": "Fried falafel",
+   "to": "Oven falafel or foul with hot oil"
   },
   {
-   "from": "عصير / بيبسي",
-   "to": "مية أو شاي بدون سكر أو قهوة سادة"
+   "from": "Juice / soda",
+   "to": "Water, unsweetened tea or black coffee"
   },
   {
-   "from": "جبنة رومي أو براميلي",
-   "to": "جبنة قريش أو حلوم لايت بكمية أقل"
+   "from": "Roumi or bramily cheese",
+   "to": "Cottage cheese or light halloumi, smaller amount"
   }
  ],
  "rules": [
-  "بروتين في كل وجبة، مش في وجبة واحدة بس.",
-  "اختار اختيار واحد من كل وجبة، مش أكتر من واحد.",
-  "السلطة أو الخضار مع الغدا والعشا كل يوم.",
-  "ممنوع السكر السايل والعصاير، والمكسرات مقاسة بالكوب الصغير.",
-  "في أيام التمرين الأربعة خد الكارب قبل وبعد التمرين، وفي أيام الراحة قلل الرز والنشويات لربع كوب.",
-  "وزن نفسك مرة واحدة في الأسبوع، الصبح بعد الحمام وقبل الأكل، على نفس الميزان.",
-  "لو الوزن وقف أسبوعين، قلل 150 كالوري أو زوّد 1500 خطوة، مش الاتنين مع بعض."
+  "Protein at every meal, not just one.",
+  "Pick one option per meal, not more than one.",
+  "Salad or vegetables with lunch and dinner every day.",
+  "No liquid sugar and no juices; measure the nuts with a small cup.",
+  "On your four training days put the carbs around training; on rest days cut rice and starches to a quarter cup.",
+  "Weigh yourself once a week, in the morning after the bathroom and before eating, on the same scale.",
+  "If the weight stalls for two weeks, cut 150 kcal or add 1,500 steps - not both at once."
  ],
  "notes": [
-  "لو حسيت جوع شديد في أول أسبوع، زوّد خضار وسلطة وأشرب مية أكتر قبل ما تزود أكل.",
-  "ده نظام عام مش إرشاد طبي. لو عندك أي حالة صحية أو بتاخد دوا، راجع دكتور قبل ما تبدأ."
+  "If you feel very hungry in the first week, add vegetables and salad and drink more water before adding food.",
+  "This is a general plan, not medical advice. If you have a health condition or take medication, check with your doctor first."
  ]
 };
