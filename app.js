@@ -289,9 +289,8 @@ function renderDiet(){
     <div class="kicker diet-kicker">NUTRITION SYSTEM</div>
     <h1 class="home-title diet-title">Diet</h1>
     <p class="home-sub diet-sub">${D.sub}</p>
-    <div class="diet-hero"><div class="diet-goal"><strong>−5 KG</strong><span>${D.rate}</span></div></div>
-    ${sec(1,'YOUR INBODY NUMBERS')}
-    <div class="diet-card"><div class="diet-stats">${D.stats.map(x=>`<div class="diet-stat"><span>${x.k}</span><strong>${x.v}</strong></div>`).join('')}</div></div>
+    <div class="diet-hero"><div class="diet-goal"><strong>FAT LOSS</strong><span>${D.rate}</span></div></div>
+    ${D.stats&&D.stats.length?sec(1,'YOUR INBODY NUMBERS')+`<div class="diet-card"><div class="diet-stats">${D.stats.map(x=>`<div class="diet-stat"><span>${x.k}</span><strong>${x.v}</strong></div>`).join('')}</div></div>`:''}
     ${sec(2,'DAILY TARGET')}
     <div class="diet-card"><div class="diet-targets">${D.targets.map(t=>`<div class="diet-target"><div><strong>${t.k}</strong><span>${t.v}</span></div><small>${t.note}</small></div>`).join('')}</div></div>
     ${sec(3,'A FULL DAY OF EGYPTIAN FOOD')}
