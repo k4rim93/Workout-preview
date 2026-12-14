@@ -1,3 +1,4 @@
+/* rebuild trigger: v55 */
 /* Kikz Training offline-first service worker. */
 const CACHE='kikz-training-v55';
 const CORE_ASSETS=[
