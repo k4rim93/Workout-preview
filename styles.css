@@ -212,29 +212,26 @@ body.home-mode{overflow:hidden}
 }
 
 
-/* ===== v46: HOME BUTTON OPTIONS ===== */
+/* ===== v47: HOME BUTTON — icon only ===== */
 .icon-btn.home-btn{display:grid;place-items:center;padding:0;width:38px;height:38px;border-radius:12px;transition:transform .14s ease,background .18s ease,box-shadow .18s ease}
 .icon-btn.home-btn:active{transform:scale(.93)}
-.home-btn svg{width:20px;height:20px;display:block;overflow:visible}
-.home-btn .home-btn-label{display:none}
+.home-btn svg{width:22px;height:22px;display:block;overflow:visible}
 
-/* option 1 — outline house on white */
-.home-btn--1{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08),inset 0 0 0 1px rgba(0,0,0,.06)}
-.home-btn--1 svg{fill:none;stroke:#111;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+/* 1 — outline house on white */
+.icon-btn.home-btn--1{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.10),inset 0 0 0 1px rgba(0,0,0,.06)}
+.icon-btn.home-btn--1 svg{fill:none;stroke:#111;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 
-/* option 2 — ink tile */
-.home-btn--2{background:#111;box-shadow:0 4px 14px rgba(0,0,0,.22)}
-.home-btn--2 svg{fill:#fff;stroke:none}
+/* 2 — solid house on white */
+.icon-btn.home-btn--2{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.10),inset 0 0 0 1px rgba(0,0,0,.06)}
+.icon-btn.home-btn--2 svg{fill:#111;stroke:none}
 
-/* option 3 — glass pill with label */
-.icon-btn.home-btn--3{width:auto;min-width:38px;height:38px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:0 2px 14px rgba(0,0,0,.10),inset 0 0 0 1px rgba(255,255,255,.55)}
-.icon-btn.home-btn--3 svg{width:17px;height:17px;fill:none;stroke:#111;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
-.icon-btn.home-btn--3 .home-btn-label{display:block;font-size:10px;font-weight:900;letter-spacing:.10em;color:#111}
+/* 3 — white house on a black tile */
+.icon-btn.home-btn--3{background:#111;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.icon-btn.home-btn--3 svg{fill:#fff;stroke:none}
 
 /* home-mode overrides so the variants keep their look on the photo */
-.home-mode .topbar .home-btn--1{background:rgba(255,255,255,.96)}
-.home-mode .topbar .home-btn--2{background:#111}
-.home-mode .topbar .home-btn--3{background:rgba(255,255,255,.72)}
+.home-mode .topbar .home-btn--1,.home-mode .topbar .home-btn--2{background:rgba(255,255,255,.97)}
+.home-mode .topbar .home-btn--3{background:#111}
 
 /* on the home screen itself the button is inert */
 .icon-btn.home-btn.is-home{cursor:default}
