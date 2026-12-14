@@ -159,7 +159,7 @@ function renderDay(id){
   const p=dayProgress(d),completed=dayCompleted(d),pct=Math.round((p.done/p.total)*100),poster=activeProgram().id==='program-01'?posterLinks(d.id):'';
   screen.innerHTML=`<button class="back" id="back">‹ All days</button>
   <section class="hero">
-    ${d.image?`<div class="hero-media poster-wrap"><img src="${d.image}" alt="Day ${d.id} ${d.name}">${poster}</div>`:`${m2Poster(d)}`}
+    ${d.image?`${LANG==='ar'?`<div class="m1ar-head" style="--day:${color(d)}"><span class="m2day">DAY ${d.id}</span><h1 class="m2title">${d.name}</h1><div class="m2focus">${d.focus}</div></div>`:''}<div class="hero-media poster-wrap"><img src="${d.image}" alt="Day ${d.id} ${d.name}">${poster}</div>`:`${m2Poster(d)}`}
     <div class="hero-body">
       ${d.image?`<div class="kicker">DAY ${d.id}</div><h1>${d.name}</h1><p class="focus">${d.focus}</p>`:``}
       <div class="day-detail-progress"><div class="day-progress-row"><span>${completed?'✓ DAY COMPLETE':`${p.done}/${p.total} complete`}</span><span>${pct}%</span></div><div class="day-progress"><span style="width:${pct}%;background:${color(d)}"></span></div></div>
