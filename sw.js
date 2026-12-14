@@ -1,9 +1,9 @@
 /* Kikz Training offline-first service worker. */
-const CACHE='kikz-training-v50';
+const CACHE='kikz-training-v51';
 const CORE_ASSETS=[
-  './','./index.html','./styles.css?v=50','./app.js?v=50','./data.js?v=50',
-  './manifest.webmanifest?v=50','./day1.png','./day2.png','./day3.png','./day4.png',
-  './kikz-home-clean.jpg?v=50','./icons/icon-192.png?v=50','./icons/icon-512.png?v=50'
+  './','./index.html','./styles.css?v=51','./app.js?v=51','./data.js?v=51','./m2art1.js?v=51','./m2art2.js?v=51',
+  './manifest.webmanifest?v=51','./day1.png','./day2.png','./day3.png','./day4.png',
+  './kikz-home-clean.jpg?v=51','./icons/icon-192.png?v=51','./icons/icon-512.png?v=51'
 ];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE_ASSETS);await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('kikz-training-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();})()));
