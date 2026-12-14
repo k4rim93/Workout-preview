@@ -313,7 +313,6 @@ const homeButton=document.getElementById('homeBtn');
 homeButton.type='button';
 const homeBtnStyle=(()=>{const v=new URLSearchParams(location.search).get('home');return ['1','2','3'].includes(v)?v:'1'})();
 homeButton.classList.add('home-btn--'+homeBtnStyle);
-if(homeBtnStyle==='3'){homeButton.insertAdjacentHTML('beforeend','<span class="home-btn-label">HOME</span>')}
 function syncHomeBtn(){
   const atHome=document.body.classList.contains('home-mode');
   homeButton.classList.toggle('is-home',atHome);
