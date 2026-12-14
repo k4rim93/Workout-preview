@@ -284,7 +284,8 @@ function startRest(seconds){
 function renderDiet(){
   currentView='diet'; document.body.classList.remove('home-mode');
   const D=window.KIKZ_DIET;
-  const sec=(n,label)=>`<div class="section-title diet-sec"><i style="background:#2f7d4f">${n}</i>${label}</div>`;
+  let secNo=0;
+  const sec=(n,label)=>`<div class="section-title diet-sec"><i style="background:#2f7d4f">${++secNo}</i>${label}</div>`;
   screen.innerHTML=`<section class="diet">
     <div class="kicker diet-kicker">NUTRITION SYSTEM</div>
     <h1 class="home-title diet-title">Diet</h1>
