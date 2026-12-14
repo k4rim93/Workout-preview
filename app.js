@@ -43,7 +43,7 @@ function home(view='workout'){
           <span class="choice-arrow">›</span>
         </button>
         <button class="home-choice diet-choice home-reveal" id="homeDiet" aria-label="Open Diet">
-          <span class="choice-copy"><strong>دايت</strong></span>
+          <span class="choice-copy"><strong>Diet</strong></span>
           <span class="choice-arrow">›</span>
         </button>
       </div>
@@ -269,7 +269,7 @@ function renderDiet(){
   const D=window.KIKZ_DIET;
   screen.innerHTML=`<section class="diet" dir="rtl">
     <div class="kicker diet-kicker">NUTRITION SYSTEM</div>
-    <h1 class="home-title diet-title">دايت</h1>
+    <h1 class="home-title diet-title">Diet</h1>
     <p class="home-sub diet-sub">${D.sub}</p>
     <div class="diet-hero"><div class="diet-goal"><strong>−٥ كجم</strong><span>${D.rate}</span></div></div>
     <div class="diet-card"><div class="diet-card-title">أرقامك من الإنبودي</div>
