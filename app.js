@@ -135,6 +135,23 @@ function posterLinks(dayId){
     return `<a class="poster-link" href="${url}" target="_blank" rel="noopener" aria-label="Open exercise video" style="left:${nx/10.24}%;top:${ny/15.36}%;width:${nw/10.24}%;height:${nh/15.36}%;"></a>`;
   }).join('');
 }
+function m2Poster(d){
+  const sheet=(window.KIKZ_ART&&window.KIKZ_ART[d.id])||'';
+  let idx=0;
+  const tile=(i)=>{const c=i%4,r=Math.floor(i/4);return `<span class="m2art" style="background-image:url('${sheet}');background-position:${(c*100/3).toFixed(2)}% ${(r*100/3).toFixed(2)}%;"></span>`;};
+  const warmup=d.warmup.map(x=>{const t=tile(idx++);return `<div class="m2card">${t}<div class="m2card-body"><div class="m2card-name">${x[0]}</div><div class="m2dose">${x[1]||''}</div></div></div>`;}).join('');
+  const workout=d.workout.map((x,i)=>{const t=tile(idx++);const vid=x[4]?`<a class="m2play" href="${x[4]}" target="_blank" rel="noopener" aria-label="Video: ${x[0]}">▶</a>`:'';return `<div class="m2card">${t}<b class="m2num">${i+1}</b><div class="m2card-body"><div class="m2card-name">${x[0]}</div><div class="m2chips"><span class="m2chip">${x[1]||''}</span>${x[2]?`<span class="m2chip m2rir">${x[2]}</span>`:''}${x[3]?`<span class="m2chip m2rest">REST ${x[3]}</span>`:''}</div></div>${vid}</div>`;}).join('');
+  const mobility=d.mobility.map(x=>{const t=tile(idx++);return `<div class="m2card">${t}<div class="m2card-body"><div class="m2card-name">${x[0]}</div><div class="m2dose">${x[1]||''}</div></div></div>`;}).join('');
+  const band=(n,label,meta)=>`<div class="m2band" style="--day:${color(d)}"><i>${n}</i><span class="m2band-label">${label}</span><span class="m2band-meta">${meta}</span></div>`;
+  const mins=Math.round(d.workout.length*7+12);
+  return `<div class="m2poster" style="--day:${color(d)}">
+    <div class="m2head" style="--day:${color(d)}"><div class="m2head-top"><span class="m2day">DAY ${d.id}</span><span class="m2tag">MONTH 02</span></div><h1 class="m2title">${d.name}</h1><div class="m2focus">${d.focus}</div></div>
+    ${band(1,'WARM-UP','5–8 MIN')}<div class="m2grid">${warmup}</div>
+    ${band(2,'WORKOUT',mins+' MIN')}<div class="m2grid">${workout}</div>
+    ${band(3,'MOBILITY','5–7 MIN')}<div class="m2grid m2grid-3">${mobility}</div>
+  </div>`;
+}
+
 function renderDay(id){
   currentView='day';
   document.body.classList.remove('home-mode');
@@ -142,7 +159,7 @@ function renderDay(id){
   const p=dayProgress(d),completed=dayCompleted(d),pct=Math.round((p.done/p.total)*100),poster=activeProgram().id==='program-01'?posterLinks(d.id):'';
   screen.innerHTML=`<button class="back" id="back">‹ All days</button>
   <section class="hero">
-    ${d.image?`<div class="hero-media poster-wrap"><img src="${d.image}" alt="Day ${d.id} ${d.name}">${poster}</div>`:`<div class="day-head" style="--day:${color(d)}"><div class="day-head-row"><span class="day-head-num">DAY ${d.id}</span><span class="day-head-tag">${activeProgram().label}</span></div><h1 class="day-head-title">${d.name}</h1><p class="day-head-focus">${d.focus}</p><div class="day-head-stats"><div><strong>${d.workout.length}</strong><span>EXERCISES</span></div><div><strong>${d.workout.filter(x=>x[4]).length}</strong><span>VIDEOS</span></div><div><strong>${Math.round(d.workout.length*7+12)}</strong><span>MIN</span></div></div></div>`}
+    ${d.image?`<div class="hero-media poster-wrap"><img src="${d.image}" alt="Day ${d.id} ${d.name}">${poster}</div>`:`${m2Poster(d)}`}
     <div class="hero-body">
       ${d.image?`<div class="kicker">DAY ${d.id}</div><h1>${d.name}</h1><p class="focus">${d.focus}</p>`:``}
       <div class="day-detail-progress"><div class="day-progress-row"><span>${completed?'✓ DAY COMPLETE':`${p.done}/${p.total} complete`}</span><span>${pct}%</span></div><div class="day-progress"><span style="width:${pct}%;background:${color(d)}"></span></div></div>
@@ -267,22 +284,23 @@ function startRest(seconds){
 function renderDiet(){
   currentView='diet'; document.body.classList.remove('home-mode');
   const D=window.KIKZ_DIET;
-  screen.innerHTML=`<section class="diet" dir="rtl">
+  const sec=(n,label)=>`<div class="section-title diet-sec"><i style="background:#2f7d4f">${n}</i>${label}</div>`;
+  screen.innerHTML=`<section class="diet">
     <div class="kicker diet-kicker">NUTRITION SYSTEM</div>
     <h1 class="home-title diet-title">Diet</h1>
     <p class="home-sub diet-sub">${D.sub}</p>
-    <div class="diet-hero"><div class="diet-goal"><strong>−٥ كجم</strong><span>${D.rate}</span></div></div>
-    <div class="diet-card"><div class="diet-card-title">أرقامك من الإنبودي</div>
-      <div class="diet-stats">${D.stats.map(x=>`<div class="diet-stat"><span>${x.k}</span><strong>${x.v}</strong></div>`).join('')}</div></div>
-    <div class="diet-card"><div class="diet-card-title">الهدف اليومي</div>
-      <div class="diet-targets">${D.targets.map(t=>`<div class="diet-target"><div><strong>${t.k}</strong><span>${t.v}</span></div><small>${t.note}</small></div>`).join('')}</div></div>
-    <div class="diet-card"><div class="diet-card-title">يوم كامل بالأكل المصري</div>
-      <div class="diet-meals">${D.meals.map(m=>`<div class="diet-meal"><div class="diet-meal-head"><strong>${m.name}</strong><span>${m.time}</span></div><div class="diet-opts">${m.options.map((o,oi)=>`<div class="diet-opt"><div class="diet-opt-head"><b class="diet-opt-num">${oi+1}</b><strong>${o.t}</strong><span>${o.kcal}</span></div><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul>${o.recipe?`<details class="diet-recipe"><summary>الوصفة</summary><div class="diet-recipe-body"><div class="diet-recipe-label">المكونات</div><ul>${o.recipe.ing.map(x=>`<li>${x}</li>`).join('')}</ul><div class="diet-recipe-label">الطريقة</div><ol>${o.recipe.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div></details>`:''}</div>`).join('')}</div></div>`).join('')}</div>
-      <div class="diet-total">كل وجبة فيها ٣ اختيارات بنفس السعرات، اختار واحد بس</div></div>
-    <div class="diet-card"><div class="diet-card-title">بدايل سهلة</div>
-      <div class="diet-swaps">${D.swaps.map(x=>`<div class="diet-swap"><span>${x.from}</span><b>←</b><strong>${x.to}</strong></div>`).join('')}</div></div>
-    <div class="diet-card"><div class="diet-card-title">قواعد ثابتة</div>
-      <ul class="diet-rules">${D.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <div class="diet-hero"><div class="diet-goal"><strong>−5 KG</strong><span>${D.rate}</span></div></div>
+    ${sec(1,'YOUR INBODY NUMBERS')}
+    <div class="diet-card"><div class="diet-stats">${D.stats.map(x=>`<div class="diet-stat"><span>${x.k}</span><strong>${x.v}</strong></div>`).join('')}</div></div>
+    ${sec(2,'DAILY TARGET')}
+    <div class="diet-card"><div class="diet-targets">${D.targets.map(t=>`<div class="diet-target"><div><strong>${t.k}</strong><span>${t.v}</span></div><small>${t.note}</small></div>`).join('')}</div></div>
+    ${sec(3,'A FULL DAY OF EGYPTIAN FOOD')}
+    <div class="diet-card"><div class="diet-meals">${D.meals.map(m=>`<div class="diet-meal"><div class="diet-meal-head"><strong>${m.name}</strong><span>${m.time}</span></div><div class="diet-opts">${m.options.map((o,oi)=>`<div class="diet-opt"><div class="diet-opt-head"><b class="diet-opt-num">${oi+1}</b><strong>${o.t}</strong><span>${o.kcal}</span></div><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul>${o.recipe?`<details class="diet-recipe"><summary>Recipe</summary><div class="diet-recipe-body"><div class="diet-recipe-label">Ingredients</div><ul>${o.recipe.ing.map(x=>`<li>${x}</li>`).join('')}</ul><div class="diet-recipe-label">Method</div><ol>${o.recipe.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div></details>`:''}</div>`).join('')}</div></div>`).join('')}</div>
+      <div class="diet-total">3 options per meal, same calories. Pick one.</div></div>
+    ${sec(4,'EASY SWAPS')}
+    <div class="diet-card"><div class="diet-swaps">${D.swaps.map(x=>`<div class="diet-swap"><span>${x.from}</span><b>→</b><strong>${x.to}</strong></div>`).join('')}</div></div>
+    ${sec(5,'FIXED RULES')}
+    <div class="diet-card"><ul class="diet-rules">${D.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>
     <div class="diet-note">${D.notes.map(n=>`<p>${n}</p>`).join('')}</div>
   </section>`;
   syncHomeBtn();
@@ -352,7 +370,7 @@ function syncHomeBtn(){
 }
 homeButton.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(document.body.classList.contains('home-mode'))return;home();});
 
-const BUILD='v50';
+const BUILD='v51';
 const BUILD_KEY='kikz-build';
 function paintBuildTag(){const el=document.getElementById('buildTag');if(el){el.textContent=BUILD;el.setAttribute('title','Build '+BUILD);}}
 paintBuildTag();
@@ -366,14 +384,14 @@ function buildToast(msg){
 function announceBuild(){
   try{
     const prev=localStorage.getItem(BUILD_KEY);localStorage.setItem(BUILD_KEY,BUILD);
-    if(prev&&prev!==BUILD)buildToast('اتحدثت للنسخة '+BUILD);
-    else if(!prev)buildToast('النسخة '+BUILD);
+    if(prev&&prev!==BUILD)buildToast('Updated to '+BUILD);
+    else if(!prev)buildToast('Version '+BUILD);
   }catch(e){}
 }
 async function updateAndReload(){
   const button=document.getElementById('reloadBtn');
   if(button){button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='…';}
-  buildToast('بيدور على أحدث نسخة…');
+  buildToast('Checking for the latest version...');
   let cleared=false;
   try{
     if('serviceWorker' in navigator){
@@ -385,7 +403,7 @@ async function updateAndReload(){
     if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));if(keys.length)cleared=true;}
   }catch(e){}
   try{
-    const bust=['./index.html','./app.js?v=50','./styles.css?v=50','./data.js?v=50','./manifest.webmanifest?v=50'];
+    const bust=['./index.html','./app.js?v=51','./styles.css?v=51','./data.js?v=51','./manifest.webmanifest?v=51','./m2art1.js','./m2art2.js'];
     await Promise.all(bust.map(u=>fetch(u,{cache:'reload'}).catch(()=>null)));
   }catch(e){}
   const url=new URL(location.href);
