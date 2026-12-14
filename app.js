@@ -42,6 +42,10 @@ function home(view='workout'){
           <span class="choice-copy"><strong>CARDIO</strong></span>
           <span class="choice-arrow">›</span>
         </button>
+        <button class="home-choice diet-choice home-reveal" id="homeDiet" aria-label="Open Diet">
+          <span class="choice-copy"><strong>دايت</strong></span>
+          <span class="choice-arrow">›</span>
+        </button>
       </div>
     </div>
   </section>`;
@@ -72,6 +76,7 @@ function home(view='workout'){
   };
   document.getElementById('homeWorkout').onclick=()=>enter(()=>renderWorkoutHome());
   document.getElementById('homeCardio').onclick=()=>enter(()=>renderCardio());
+  document.getElementById('homeDiet').onclick=()=>enter(()=>renderDiet());
 }
 function renderWorkoutHome(){
   currentView='workout'; document.body.classList.remove('home-mode');
@@ -137,9 +142,9 @@ function renderDay(id){
   const p=dayProgress(d),completed=dayCompleted(d),pct=Math.round((p.done/p.total)*100),poster=activeProgram().id==='program-01'?posterLinks(d.id):'';
   screen.innerHTML=`<button class="back" id="back">‹ All days</button>
   <section class="hero">
-    <div class="hero-media poster-wrap"><img src="${d.image}" alt="Day ${d.id} ${d.name}">${poster}</div>
+    ${d.image?`<div class="hero-media poster-wrap"><img src="${d.image}" alt="Day ${d.id} ${d.name}">${poster}</div>`:`<div class="day-head" style="--day:${color(d)}"><div class="day-head-row"><span class="day-head-num">DAY ${d.id}</span><span class="day-head-tag">${activeProgram().label}</span></div><h1 class="day-head-title">${d.name}</h1><p class="day-head-focus">${d.focus}</p><div class="day-head-stats"><div><strong>${d.workout.length}</strong><span>EXERCISES</span></div><div><strong>${d.workout.filter(x=>x[4]).length}</strong><span>VIDEOS</span></div><div><strong>${Math.round(d.workout.length*7+12)}</strong><span>MIN</span></div></div></div>`}
     <div class="hero-body">
-      <div class="kicker">DAY ${d.id}</div><h1>${d.name}</h1><p class="focus">${d.focus}</p>
+      ${d.image?`<div class="kicker">DAY ${d.id}</div><h1>${d.name}</h1><p class="focus">${d.focus}</p>`:``}
       <div class="day-detail-progress"><div class="day-progress-row"><span>${completed?'✓ DAY COMPLETE':`${p.done}/${p.total} complete`}</span><span>${pct}%</span></div><div class="day-progress"><span style="width:${pct}%;background:${color(d)}"></span></div></div>
       <button class="primary" id="start" style="background:${color(d)}">${completed?'VIEW WORKOUT':'START / CONTINUE'}</button>
     </div>
@@ -256,6 +261,32 @@ function startRest(seconds){
       restHide=setTimeout(()=>{bar.classList.remove('show','done');bar.querySelector('.rest-bar-kicker').textContent='REST';},6000);
     }
   },1000);
+}
+
+
+function renderDiet(){
+  currentView='diet'; document.body.classList.remove('home-mode');
+  const D=window.KIKZ_DIET;
+  screen.innerHTML=`<section class="diet" dir="rtl">
+    <div class="kicker diet-kicker">NUTRITION SYSTEM</div>
+    <h1 class="home-title diet-title">دايت</h1>
+    <p class="home-sub diet-sub">${D.sub}</p>
+    <div class="diet-hero"><div class="diet-goal"><strong>−٥ كجم</strong><span>${D.rate}</span></div></div>
+    <div class="diet-card"><div class="diet-card-title">أرقامك من الإنبودي</div>
+      <div class="diet-stats">${D.stats.map(x=>`<div class="diet-stat"><span>${x.k}</span><strong>${x.v}</strong></div>`).join('')}</div></div>
+    <div class="diet-card"><div class="diet-card-title">الهدف اليومي</div>
+      <div class="diet-targets">${D.targets.map(t=>`<div class="diet-target"><div><strong>${t.k}</strong><span>${t.v}</span></div><small>${t.note}</small></div>`).join('')}</div></div>
+    <div class="diet-card"><div class="diet-card-title">يوم كامل بالأكل المصري</div>
+      <div class="diet-meals">${D.meals.map(m=>`<div class="diet-meal"><div class="diet-meal-head"><strong>${m.name}</strong><span>${m.time}</span></div><div class="diet-opts">${m.options.map((o,oi)=>`<div class="diet-opt"><div class="diet-opt-head"><b class="diet-opt-num">${oi+1}</b><strong>${o.t}</strong><span>${o.kcal}</span></div><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul>${o.recipe?`<details class="diet-recipe"><summary>الوصفة</summary><div class="diet-recipe-body"><div class="diet-recipe-label">المكونات</div><ul>${o.recipe.ing.map(x=>`<li>${x}</li>`).join('')}</ul><div class="diet-recipe-label">الطريقة</div><ol>${o.recipe.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div></details>`:''}</div>`).join('')}</div></div>`).join('')}</div>
+      <div class="diet-total">كل وجبة فيها ٣ اختيارات بنفس السعرات، اختار واحد بس</div></div>
+    <div class="diet-card"><div class="diet-card-title">بدايل سهلة</div>
+      <div class="diet-swaps">${D.swaps.map(x=>`<div class="diet-swap"><span>${x.from}</span><b>←</b><strong>${x.to}</strong></div>`).join('')}</div></div>
+    <div class="diet-card"><div class="diet-card-title">قواعد ثابتة</div>
+      <ul class="diet-rules">${D.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <div class="diet-note">${D.notes.map(n=>`<p>${n}</p>`).join('')}</div>
+  </section>`;
+  syncHomeBtn();
+  bindInteractionFeedback();
 }
 
 function setupEdgeSwipe(){
