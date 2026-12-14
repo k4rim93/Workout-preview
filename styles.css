@@ -329,3 +329,6 @@ body.home-mode{overflow:hidden}
 .diet-recipe-label{margin:8px 0 4px;font-size:9px;font-weight:900;letter-spacing:.08em;color:#999}
 .diet-recipe-body ul,.diet-recipe-body ol{margin:0;padding-inline-start:16px}
 .diet-recipe-body li{font-size:11px;line-height:1.8;color:#555}
+.build-tag{font-size:10px;font-weight:900;letter-spacing:.06em;color:#6b6b6b;background:rgba(255,255,255,.92);border-radius:8px;padding:4px 7px;box-shadow:0 2px 10px rgba(0,0,0,.06);-webkit-user-select:none;user-select:none}
+.build-toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-bottom));transform:translateX(-50%) translateY(6px);background:#111;color:#fff;font-size:12px;font-weight:800;padding:10px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:200;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;max-width:86vw;text-align:center;direction:rtl}
+.build-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
