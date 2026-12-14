@@ -1,5 +1,5 @@
 /* Kikz Training offline-first service worker. */
-const CACHE='kikz-training-v47';
+const CACHE='kikz-training-v48';
 const CORE_ASSETS=[
   './','./index.html','./styles.css?v=46','./app.js?v=46','./data.js?v=46',
   './manifest.webmanifest?v=46','./day1.png','./day2.png','./day3.png','./day4.png',
