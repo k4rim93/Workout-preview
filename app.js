@@ -370,7 +370,7 @@ function syncHomeBtn(){
 }
 homeButton.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(document.body.classList.contains('home-mode'))return;home();});
 
-const BUILD='v51';
+const BUILD='v52';
 const BUILD_KEY='kikz-build';
 function paintBuildTag(){const el=document.getElementById('buildTag');if(el){el.textContent=BUILD;el.setAttribute('title','Build '+BUILD);}}
 paintBuildTag();
@@ -403,7 +403,7 @@ async function updateAndReload(){
     if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));if(keys.length)cleared=true;}
   }catch(e){}
   try{
-    const bust=['./index.html','./app.js?v=51','./styles.css?v=51','./data.js?v=51','./manifest.webmanifest?v=51','./m2art1.js','./m2art2.js'];
+    const bust=['./index.html','./app.js?v=52','./styles.css?v=52','./data.js?v=52','./manifest.webmanifest?v=52','./m2art1.js','./m2art2.js'];
     await Promise.all(bust.map(u=>fetch(u,{cache:'reload'}).catch(()=>null)));
   }catch(e){}
   const url=new URL(location.href);
